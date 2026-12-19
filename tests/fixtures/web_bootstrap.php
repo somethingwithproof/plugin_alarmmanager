@@ -25,7 +25,7 @@ if (PHP_SAPI !== 'cli-server' || getenv('ALARMMANAGER_TEST_WEB') !== '1' || gete
 	http_response_code(403);
 	exit;
 }
-require_once(__DIR__ . '/../Integration/bootstrap.php');
+require_once(__DIR__ . '/../integration/bootstrap.php');
 $alarmmanager_test_db = alarmmanager_test_connect();
 $database             = trim(file_get_contents(getenv('ALARMMANAGER_WEB_ROOT') . '/database.txt'));
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="../../include/vendor/phpunit/phpunit/phpunit.xsd"
-	bootstrap="tests/Integration/bootstrap.php"
+	bootstrap="tests/integration/bootstrap.php"
 	cacheDirectory=".phpunit.cache"
 	colors="true"
 	failOnWarning="true"
@@ -13,7 +13,7 @@
 	</php>
 	<testsuites>
 		<testsuite name="Plugin Alarmmanager Integration">
-			<directory>./tests/Integration</directory>
+			<directory suffix="_test.php">tests/integration</directory>
 		</testsuite>
 	</testsuites>
 	<!--
