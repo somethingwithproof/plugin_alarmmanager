@@ -14,7 +14,7 @@
 	</php>
 	<testsuites>
 		<testsuite name="Plugin Alarmmanager">
-			<directory>./tests/Unit</directory>
+			<directory suffix="_test.php">tests/unit</directory>
 		</testsuite>
 	</testsuites>
 	<!--
@@ -22,9 +22,9 @@
 		installation's Composer-managed vendor tree:
 		  <cacti>/include/vendor/bin/pest -c plugins/alarmmanager/phpunit.xml
 		Unit tests run against AlarmManager's guarded recording doubles in
-		tests/Helpers/CactiStubs.php and share no process with the
+		tests/helpers/CactiStubs.php and share no process with the
 		db-backed integration suite (phpunit-integration.xml). Fixture files
-		under tests/Fixtures are not test classes.
+		under tests/fixtures are not test classes.
 	-->
 	<source>
 		<include>
