@@ -62,7 +62,7 @@ it('remote device pipeline across collectors', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the remote lane.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the remote lane.');
 		}
 
 		require_once dirname(__DIR__, 2) . '/setup.php';
@@ -354,13 +354,13 @@ it('remote device pipeline across collectors', function () {
 				$server->exec("DROP DATABASE IF EXISTS `$database`");
 			}
 		}
-	});
+	})->group('db');
 
 it('native cacti connection preserves history across failures', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the remote lane.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the remote lane.');
 		}
 		require_once dirname(__DIR__, 2) . '/setup.php';
 		require_once dirname(__DIR__, 2) . '/includes/replication.php';
@@ -437,4 +437,4 @@ it('native cacti connection preserves history across failures', function () {
 				$server->exec("DROP DATABASE IF EXISTS `$database`");
 			}
 		}
-	});
+	})->group('db');

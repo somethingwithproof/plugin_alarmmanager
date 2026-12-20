@@ -54,14 +54,14 @@ it('web scoping admin actions and producer admin', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the web lane.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the web lane.');
 		}
 
 		// Loading the pinned Cacti source below redefines cacti_log(), which this phpunit
 		// process already holds from the integration bootstrap doubles. The web lane runs
 		// through fixtures/web_bootstrap.php (the cli-server fixture) instead of this file.
 		if (function_exists('cacti_log')) {
-			test()->markTestSkipped('Web fixtures need a process without preloaded helper doubles; see fixtures/web_bootstrap.php.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Web fixtures need a process without preloaded helper doubles; see fixtures/web_bootstrap.php.');
 		}
 
 		// web_auth.php and web_view.php probe these Cacti CSRF fixtures with function_exists().
@@ -581,4 +581,4 @@ it('web scoping admin actions and producer admin', function () {
 			}
 			$GLOBALS['alarmmanager_test_db']->exec("DROP DATABASE `$database`");
 		}
-	});
+	})->group('db');

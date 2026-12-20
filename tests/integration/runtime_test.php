@@ -98,11 +98,11 @@ it('runtime lifecycle queue fencing and shutdown', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Dedicated test-server DSN and create opt-in required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Dedicated test-server DSN and create opt-in required.');
 		}
 
 		if (!function_exists('pcntl_fork') || !function_exists('posix_kill') || !defined('SIGKILL') || !defined('SIGTERM')) {
-			test()->markTestSkipped('pcntl and posix are required for the worker lifecycle fixtures.');
+			\PHPUnit\Framework\Assert::markTestSkipped('pcntl and posix are required for the worker lifecycle fixtures.');
 		}
 
 		AlarmManagerTestCase::alarmmanager_test_load('setup.php');
@@ -471,4 +471,4 @@ it('runtime lifecycle queue fencing and shutdown', function () {
 			}
 			$GLOBALS['alarmmanager_test_db']->exec("DROP DATABASE `$database`");
 		}
-	});
+	})->group('db');

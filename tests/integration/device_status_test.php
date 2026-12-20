@@ -9,7 +9,7 @@ it('poller comparison captures spine changes and deduplicates php events', funct
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Disposable database creation must be enabled.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Disposable database creation must be enabled.');
 		}
 		require_once dirname(__DIR__, 2) . '/setup.php';
 		require_once dirname(__DIR__, 2) . '/includes/polling.php';

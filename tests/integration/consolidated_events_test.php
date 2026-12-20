@@ -10,7 +10,7 @@ it('event summaries details and filters stay scoped', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Disposable database creation must be enabled.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Disposable database creation must be enabled.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/schema.php');
 		AlarmManagerTestCase::alarmmanager_test_load('includes/ingestion.php');
@@ -63,4 +63,4 @@ it('event summaries details and filters stay scoped', function () {
 		} finally {
 			$db->exec("DROP DATABASE `$name`");
 		}
-	});
+	})->group('db');

@@ -63,12 +63,13 @@ afterEach(function () {
 	});
 
 beforeEach(function () {
+	$this->fixture_files = [];
 	AlarmManagerTestCase::resetAlarmManagerTestState();
 });
 
 it('unwritable config directory fails cleanly without the system temp directory', function () {
 		if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
-			test()->markTestSkipped('The superuser can write to any directory.');
+			\PHPUnit\Framework\Assert::markTestSkipped('The superuser can write to any directory.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/supervisor.php');
 		$root = sys_get_temp_dir() . '/alarmmanager-readonly-' . bin2hex(random_bytes(5));
@@ -147,7 +148,7 @@ it('managed settings default to disabled and validate before writing', function 
 
 it('supervisor applies enable resize and disable without signals', function () {
 		if (!function_exists('posix_kill')) {
-			test()->markTestSkipped('pcntl and posix required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('pcntl and posix required.');
 		}
 
 		AlarmManagerTestCase::alarmmanager_test_load('includes/supervisor.php');
@@ -196,7 +197,7 @@ it('supervisor applies enable resize and disable without signals', function () {
 
 it('supervisor lifecycle', function () {
 		if (!function_exists('posix_kill')) {
-			test()->markTestSkipped('pcntl and posix required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('pcntl and posix required.');
 		}
 
 		AlarmManagerTestCase::alarmmanager_test_load('includes/supervisor.php');

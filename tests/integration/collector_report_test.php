@@ -10,7 +10,7 @@ it('reports show originating collector and keep deleted poller history', functio
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Disposable database creation must be enabled.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Disposable database creation must be enabled.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/schema.php');
 		AlarmManagerTestCase::alarmmanager_test_load('includes/ingestion.php');
@@ -52,4 +52,4 @@ it('reports show originating collector and keep deleted poller history', functio
 		} finally {
 			$db->exec("DROP DATABASE `$name`");
 		}
-	});
+	})->group('db');

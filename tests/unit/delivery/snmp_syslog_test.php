@@ -193,7 +193,7 @@ it('trap transport sends through net snmp and cleans up', function () {
 		expect(alarmmanager_snmptrap_transport($event, $endpoint, 'key'))->toBe(['outcome' => 'failure', 'code' => 'snmptrap_unavailable']);
 
 		if (!is_executable('/usr/bin/snmptrap') || !function_exists('posix_kill') || !is_executable('/usr/bin/setsid')) {
-			test()->markTestSkipped('net-snmp snmptrap is not installed.');
+			\PHPUnit\Framework\Assert::markTestSkipped('net-snmp snmptrap is not installed.');
 		}
 		$GLOBALS['alarmmanager_test_config_options']['path_snmptrap']  = '/usr/bin/snmptrap';
 		$before                                                        = glob(sys_get_temp_dir() . '/alarmmanager-snmp-*') ?: [];
@@ -217,7 +217,7 @@ it('trap transport reports process outcomes', function () {
 		AlarmManagerTestCase::alarmmanager_test_load('includes/transports.php');
 
 		if (!function_exists('posix_kill') || !is_executable('/usr/bin/setsid')) {
-			test()->markTestSkipped('posix and setsid are required for the process runner.');
+			\PHPUnit\Framework\Assert::markTestSkipped('posix and setsid are required for the process runner.');
 		}
 		$tmp = sys_get_temp_dir() . '/alarmmanager-fake-snmptrap-' . bin2hex(random_bytes(6));
 		mkdir($tmp, 0700);
@@ -339,7 +339,7 @@ it('syslog tls verifies the receiver certificate', function () {
 
 		foreach (['openssl', 'python3'] as $tool) {
 			if (trim((string) shell_exec('command -v ' . $tool)) === '') {
-				test()->markTestSkipped("$tool is required for the TLS syslog fixture.");
+				\PHPUnit\Framework\Assert::markTestSkipped("$tool is required for the TLS syslog fixture.");
 			}
 		}
 		$tmp = sys_get_temp_dir() . '/alarmmanager-syslog-' . bin2hex(random_bytes(6));

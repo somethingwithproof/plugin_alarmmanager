@@ -344,7 +344,7 @@ it('settings update reports unwritable worker file', function () {
 
 		try {
 			if (is_writable($directory)) {
-				test()->markTestSkipped('Directory permissions are not enforced for this user.');
+				\PHPUnit\Framework\Assert::markTestSkipped('Directory permissions are not enforced for this user.');
 			}
 			$GLOBALS['config']['base_path'] = $root;
 			wm_test_retention_test_withOptions(['alarmmanager_daemon_enabled' => 'on'], function (): void {

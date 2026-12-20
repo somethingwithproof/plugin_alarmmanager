@@ -30,7 +30,7 @@ it('main settings replicate without replacing collector history', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Disposable test database creation must be enabled.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Disposable test database creation must be enabled.');
 		}
 		require_once dirname(__DIR__, 2) . '/setup.php';
 		require_once dirname(__DIR__, 2) . '/includes/replication.php';
@@ -197,4 +197,4 @@ it('main settings replicate without replacing collector history', function () {
 			}
 			rmdir($root);
 		}
-	});
+	})->group('db');

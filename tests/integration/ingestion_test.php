@@ -39,11 +39,11 @@ it('durable ingestion lifecycle and concurrency', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN. This creates a new temporary database.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN. This creates a new temporary database.');
 		}
 
 		if (!function_exists('pcntl_fork')) {
-			test()->markTestSkipped('pcntl is required for the competing-process fixtures.');
+			\PHPUnit\Framework\Assert::markTestSkipped('pcntl is required for the competing-process fixtures.');
 		}
 
 		AlarmManagerTestCase::alarmmanager_test_load('setup.php');
@@ -158,4 +158,4 @@ it('durable ingestion lifecycle and concurrency', function () {
 			}
 			$GLOBALS['alarmmanager_test_db']->exec("DROP DATABASE `$database`");
 		}
-	});
+	})->group('db');

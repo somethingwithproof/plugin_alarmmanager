@@ -31,7 +31,7 @@ it('upgrade preserves record identities and allocates new ids', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Dedicated database create opt-in required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Dedicated database create opt-in required.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/schema.php');
 		AlarmManagerTestCase::alarmmanager_test_load('includes/routing.php');
@@ -78,13 +78,13 @@ it('upgrade preserves record identities and allocates new ids', function () {
 		} finally {
 			$db->exec("DROP DATABASE `$name`");
 		}
-	});
+	})->group('db');
 
 it('upgrade from v10 adds zero touch sync columns in place', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Dedicated database create opt-in required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Dedicated database create opt-in required.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/schema.php');
 		$db                              = alarmmanager_test_connect();
@@ -117,4 +117,4 @@ it('upgrade from v10 adds zero touch sync columns in place', function () {
 		} finally {
 			$db->exec("DROP DATABASE `$name`");
 		}
-	});
+	})->group('db');

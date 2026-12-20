@@ -57,21 +57,21 @@ it('transport delivery credentials and boundaries', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Dedicated DB create opt-in and curl required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Dedicated DB create opt-in and curl required.');
 		}
 
 		if (!extension_loaded('curl')) {
-			test()->markTestSkipped('The curl extension is required for the transport fixtures.');
+			\PHPUnit\Framework\Assert::markTestSkipped('The curl extension is required for the transport fixtures.');
 		}
 
 		foreach (['openssl', 'python3'] as $tool) {
 			if (trim((string) @shell_exec('command -v ' . $tool)) === '') {
-				test()->markTestSkipped("$tool is required for the transport fixtures.");
+				\PHPUnit\Framework\Assert::markTestSkipped("$tool is required for the transport fixtures.");
 			}
 		}
 
 		if (!function_exists('posix_kill') || !defined('SIGKILL') || !is_executable('/usr/bin/setsid')) {
-			test()->markTestSkipped('posix, SIGKILL and setsid are required for the script transport fixtures.');
+			\PHPUnit\Framework\Assert::markTestSkipped('posix, SIGKILL and setsid are required for the script transport fixtures.');
 		}
 
 		// email_boundary.php probes the Cacti mailer signature with function_exists().
@@ -423,4 +423,4 @@ it('transport delivery credentials and boundaries', function () {
 				unlink($file);
 			} rmdir($tmp);
 		}
-	});
+	})->group('db');

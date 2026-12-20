@@ -49,15 +49,15 @@ it('pinned cacti mailer delivery and deadline', function () {
 		$cacti = getenv('ALARMMANAGER_CACTI_ROOT');
 
 		if (!$cacti || !is_file($cacti . '/lib/functions.php')) {
-			test()->markTestSkipped('Pinned Cacti source path ALARMMANAGER_CACTI_ROOT required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Pinned Cacti source path ALARMMANAGER_CACTI_ROOT required.');
 		}
 
 		if (trim((string) @shell_exec('command -v python3')) === '') {
-			test()->markTestSkipped('python3 is required for the SMTP fixture.');
+			\PHPUnit\Framework\Assert::markTestSkipped('python3 is required for the SMTP fixture.');
 		}
 
 		if (!defined('SIGKILL')) {
-			test()->markTestSkipped('The pcntl constants are required to stop the SMTP fixture.');
+			\PHPUnit\Framework\Assert::markTestSkipped('The pcntl constants are required to stop the SMTP fixture.');
 		}
 
 		AlarmManagerTestCase::alarmmanager_test_load('includes/transports.php');
@@ -130,4 +130,4 @@ it('pinned cacti mailer delivery and deadline', function () {
 				}
 			} rmdir($tmp);
 		}
-	});
+	})->group('db');

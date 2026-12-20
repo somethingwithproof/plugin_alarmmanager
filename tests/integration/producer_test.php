@@ -40,11 +40,11 @@ it('producer bridge lifecycle and concurrency', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
-			test()->markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the producer lane.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Set ALARMMANAGER_TEST_ALLOW_CREATE=1 and a dedicated test-server DSN to run the producer lane.');
 		}
 
 		if (!function_exists('pcntl_fork')) {
-			test()->markTestSkipped('pcntl is required for the competing-process fixtures.');
+			\PHPUnit\Framework\Assert::markTestSkipped('pcntl is required for the competing-process fixtures.');
 		}
 
 		// The producer bridge probes these Cacti hook functions with function_exists().
@@ -230,4 +230,4 @@ it('producer bridge lifecycle and concurrency', function () {
 				$GLOBALS['alarmmanager_test_db'] = alarmmanager_test_connect();
 			} $GLOBALS['alarmmanager_test_db']->exec("DROP DATABASE IF EXISTS `$database`");
 		}
-	});
+	})->group('db');

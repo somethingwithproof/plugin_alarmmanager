@@ -44,7 +44,7 @@ function wm_test_email_html_test_send(bool $html) {
 beforeEach(function () {
 	AlarmManagerTestCase::resetAlarmManagerTestState();
 		if (!is_executable('/usr/bin/setsid') || !function_exists('posix_getpgid')) {
-			test()->markTestSkipped('Subprocess transports need /usr/bin/setsid and the posix extension.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Subprocess transports need /usr/bin/setsid and the posix extension.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/transports.php');
 		AlarmManagerTestCase::alarmmanager_test_load('includes/mapping.php');
@@ -55,6 +55,10 @@ beforeEach(function () {
 	});
 
 afterEach(function () {
+		if (!isset($this->root)) {
+			return;
+		}
+
 		foreach (['/captured.json', '/plugins/alarmmanager/includes/mail_child.php'] as $file) {
 			@unlink($this->root . $file);
 		}

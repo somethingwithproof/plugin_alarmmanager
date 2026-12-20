@@ -9,7 +9,7 @@ it('recipient migration fanout and independent retries', function () {
 		AlarmManagerTestCase::requireAlarmManagerTestDb();
 
 		if (getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1' || !function_exists('pcntl_alarm')) {
-			test()->markTestSkipped('Disposable database creation and pcntl required.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Disposable database creation and pcntl required.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('setup.php');
 		AlarmManagerTestCase::alarmmanager_test_load('includes/ingestion.php');

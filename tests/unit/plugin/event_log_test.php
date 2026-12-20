@@ -184,7 +184,7 @@ it('non string path is swallowed the same way as an unsafe one', function () {
 
 it('existing non regular target is rejected before opening', function () {
 		if (!file_exists('/dev/full')) {
-			test()->markTestSkipped('/dev/full is required to exercise a non-regular target.');
+			\PHPUnit\Framework\Assert::markTestSkipped('/dev/full is required to exercise a non-regular target.');
 		}
 		AlarmManagerTestCase::alarmmanager_test_load('includes/eventlog.php');
 		$GLOBALS['alarmmanager_test_log']           = [];

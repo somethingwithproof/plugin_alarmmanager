@@ -40,7 +40,7 @@ function wm_test_device_branches_test_requirePinnedCactiCheckout() {
 		$root = (string) (getenv('ALARMMANAGER_CACTI_PATCHED_ROOT') ?: '');
 
 		if ($root === '' || !is_file($root . '/include/global_constants.php') || !is_file($root . '/lib/functions.php') || !is_file($root . '/lib/plugins.php')) {
-			test()->markTestSkipped('Pinned cacti checkout unavailable; branch test skipped.');
+			\PHPUnit\Framework\Assert::markTestSkipped('Pinned cacti checkout unavailable; branch test skipped.');
 		}
 
 		return $root;
@@ -63,6 +63,7 @@ afterEach(function () {
 	});
 
 beforeEach(function () {
+	$this->fixture_files = [];
 	AlarmManagerTestCase::resetAlarmManagerTestState();
 });
 
