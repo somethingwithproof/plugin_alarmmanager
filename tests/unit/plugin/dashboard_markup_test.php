@@ -22,24 +22,24 @@ beforeEach(function () {
 });
 
 it('dashboard markup uses shared card chrome', function () {
-		AlarmManagerTestCase::alarmmanager_test_load('includes/web_view.php');
+	AlarmManagerTestCase::alarmmanager_test_load('includes/web_view.php');
 
-		ob_start();
-		alarmmanager_dashboard_markup();
-		$html = (string) ob_get_clean();
+	ob_start();
+	alarmmanager_dashboard_markup();
+	$html = (string) ob_get_clean();
 
-		expect($html)->toContain('<div class="alarmmanagerDashboardGrid">');
-		expect($html)->toContain('class="ccCard"');
-		expect($html)->toContain('class="ccCardHeader"');
-		expect($html)->toContain('class="ccTitle"');
-		expect($html)->toContain('data-severity="none"');
-		expect($html)->toContain('class="ccTool alarmmanagerCardToggle"');
-		expect($html)->toContain('class="ccCardBody alarmmanagerCardBody"');
+	expect($html)->toContain('<div class="alarmmanagerDashboardGrid">');
+	expect($html)->toContain('class="ccCard"');
+	expect($html)->toContain('class="ccCardHeader"');
+	expect($html)->toContain('class="ccTitle"');
+	expect($html)->toContain('data-severity="none"');
+	expect($html)->toContain('class="ccTool alarmmanagerCardToggle"');
+	expect($html)->toContain('class="ccCardBody alarmmanagerCardBody"');
 
-		// One card per configured statistic panel, all on the shared chrome.
-		expect(substr_count($html, 'class="ccCard"'))->toBe(9);
+	// One card per configured statistic panel, all on the shared chrome.
+	expect(substr_count($html, 'class="ccCard"'))->toBe(9);
 
-		// The retired dashboard-only chrome classes are gone from this surface.
-		expect($html)->not->toContain('alarmmanagerDashboardCardHeader');
-		expect($html)->not->toContain('alarmmanagerDashboardCardTitle');
-	});
+	// The retired dashboard-only chrome classes are gone from this surface.
+	expect($html)->not->toContain('alarmmanagerDashboardCardHeader');
+	expect($html)->not->toContain('alarmmanagerDashboardCardTitle');
+});

@@ -6,11 +6,11 @@ beforeEach(function () {
 });
 
 it('activation replicates final state without core changes', function () {
-		$bootstrap = var_export(dirname(__DIR__, 2) . '/bootstrap-unit.php', true);
-		$setup     = var_export(dirname(__DIR__, 3) . '/setup.php', true);
+	$bootstrap = var_export(dirname(__DIR__, 2) . '/bootstrap-unit.php', true);
+	$setup     = var_export(dirname(__DIR__, 3) . '/setup.php', true);
 
-		foreach (['enabled', 'remote', 'invalid', 'disabled', 'failure'] as $scenario) {
-			$script = '<?php require ' . $bootstrap . '; require ' . $setup . '; $scenario = ' . var_export($scenario, true) . ';' . <<<'CODE'
+	foreach (['enabled', 'remote', 'invalid', 'disabled', 'failure'] as $scenario) {
+		$script = '<?php require ' . $bootstrap . '; require ' . $setup . '; $scenario = ' . var_export($scenario, true) . ';' . <<<'CODE'
 			alarmmanager_test_reset_state();
 			$config['poller_id'] = $scenario === 'remote' ? 3 : 1;
 			$GLOBALS['alarmmanager_test_status'] = 4;
@@ -45,24 +45,24 @@ it('activation replicates final state without core changes', function () {
 				echo json_encode(['snapshots' => $GLOBALS['activation_snapshots'], 'logs' => $GLOBALS['alarmmanager_test_log']]);
 			});
 			CODE;
-			$process = proc_open([PHP_BINARY], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
-			expect($process)->toBeResource();
-			fwrite($pipes[0], $script);
-			fclose($pipes[0]);
-			$output = stream_get_contents($pipes[1]);
-			$error  = stream_get_contents($pipes[2]);
-			fclose($pipes[1]);
-			fclose($pipes[2]);
-			expect(proc_close($process))->toBe(0, $scenario . ': ' . $error);
-			expect($error)->toBe('');
-			$result   = json_decode($output, true, 16, JSON_THROW_ON_ERROR);
-			$expected = $scenario === 'invalid' ? [] : [[3 => 4, 4 => 4]];
+		$process = proc_open([PHP_BINARY], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+		expect($process)->toBeResource();
+		fwrite($pipes[0], $script);
+		fclose($pipes[0]);
+		$output = stream_get_contents($pipes[1]);
+		$error  = stream_get_contents($pipes[2]);
+		fclose($pipes[1]);
+		fclose($pipes[2]);
+		expect(proc_close($process))->toBe(0, $scenario . ': ' . $error);
+		expect($error)->toBe('');
+		$result   = json_decode($output, true, 16, JSON_THROW_ON_ERROR);
+		$expected = $scenario === 'invalid' ? [] : [[3 => 4, 4 => 4]];
 
-			if ($scenario === 'enabled') {
-				$expected[] = [3 => 1, 4 => 1];
-			}
-			expect($result['snapshots'])->toBe($expected, $scenario);
-			$logs = array_values(array_filter($result['logs'], static fn ($message) => !str_starts_with($message, 'NOTE: Cacti Plugin alarmmanager has been enabled by ')));
-			expect($logs)->toBe($scenario === 'failure' ? ['plugin activation replication failed; retry Cacti synchronization from main'] : [], $scenario);
+		if ($scenario === 'enabled') {
+			$expected[] = [3 => 1, 4 => 1];
 		}
-	});
+		expect($result['snapshots'])->toBe($expected, $scenario);
+		$logs = array_values(array_filter($result['logs'], static fn ($message) => !str_starts_with($message, 'NOTE: Cacti Plugin alarmmanager has been enabled by ')));
+		expect($logs)->toBe($scenario === 'failure' ? ['plugin activation replication failed; retry Cacti synchronization from main'] : [], $scenario);
+	}
+});
