@@ -27,13 +27,19 @@ it('activation replicates final state without core changes', function () {
 			}
 			// Exercise Cacti's real enable ordering against the plugin's real readiness callback.
 			$source = file_get_contents($config['base_path'] . '/lib/plugins.php');
-			preg_match('/function api_plugin_enable\(.*?^}\R/ms', $source, $matches);
+			// Newer cores keep the enable sequence inside a lock wrapper.
+			$enable = str_contains($source, 'function api_plugin_enable_locked(')
+				? 'api_plugin_enable_locked'
+				: 'api_plugin_enable';
+			if (!preg_match('/^function ' . $enable . '\(.*?^}\R/ms', $source, $matches)) {
+				throw new RuntimeException("Cannot find $enable in Cacti");
+			}
 			eval($matches[0]);
 			if (!plugin_alarmmanager_install()) { throw new RuntimeException('fixture install failed'); }
 			if ($scenario === 'invalid') { $GLOBALS['alarmmanager_test_store']['1:alarmmanager_key'] = 'invalid'; }
 			plugin_alarmmanager_check_config();
 			plugin_alarmmanager_check_config();
-			api_plugin_enable('alarmmanager');
+			$enable('alarmmanager');
 			if ($scenario === 'disabled') { $GLOBALS['alarmmanager_test_status'] = 4; }
 			register_shutdown_function(static function (): void {
 				echo json_encode(['snapshots' => $GLOBALS['activation_snapshots'], 'logs' => $GLOBALS['alarmmanager_test_log']]);
