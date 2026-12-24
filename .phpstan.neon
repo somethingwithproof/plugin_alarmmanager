@@ -2,7 +2,7 @@
 #
 # Standard: PHPStan level 6 as used for Cacti plugins, with the supported
 # Cacti installation's core definitions loaded so helper signatures are
-# inferred from real code (see tests/Helpers/phpstan-stubs.php). A generated
+# inferred from real code (see tests/helpers/phpstan-stubs.php). A generated
 # baseline records pre-existing findings and is shrunk over time; new
 # suppressions are not permitted. The baseline is resolved relative to the
 # process working directory, so run this command from this directory.
@@ -17,7 +17,7 @@ parameters:
 	level: 6
 
 	bootstrapFiles:
-		- tests/Helpers/phpstan-stubs.php
+		- tests/helpers/phpstan-stubs.php
 
 	paths:
 		- alarmmanager.php

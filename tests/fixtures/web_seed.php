@@ -25,7 +25,7 @@ if (PHP_SAPI !== 'cli' || getenv('ALARMMANAGER_TEST_ALLOW_CREATE') !== '1') {
 	exit(2);
 }
 require_once(__DIR__ . '/web_preload.php');
-require_once(__DIR__ . '/../Integration/bootstrap.php');
+require_once(__DIR__ . '/../integration/bootstrap.php');
 require_once(__DIR__ . '/web_schema.php');
 require_once(__DIR__ . '/../../setup.php');
 require_once(__DIR__ . '/../../includes/ingestion.php');
