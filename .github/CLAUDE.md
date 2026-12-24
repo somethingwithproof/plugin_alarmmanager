@@ -101,7 +101,7 @@ Notes:
 - Do not re-add `function_exists()` guards around Cacti core helpers in
   shipping code — production paths always run inside `auth.php`/`cli_check.php`.
 - Web markup claims must be verified through the DB-gated lane
-  (`tests/integration/WebTest.php`), which loads real Cacti helpers.
+  (`tests/integration/web_test.php`), which loads real Cacti helpers.
 
 ## Documentation discipline
 
